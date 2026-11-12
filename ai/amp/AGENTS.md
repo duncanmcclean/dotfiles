@@ -38,7 +38,7 @@
 - Don't write low-value tests, like asserting that a string is a string. Every test should prove a behaviour that could realistically break.
 - Variables holding a count should end in `Count` (eg. `$entryCount`, not `$entries`) so they can't be mistaken for a collection.
 - Don't introduce an abstraction, like a helper method, if it's short and can inlined in the call site.
-- When multiple variables are next to each other, try to organise them based on line length. Obviously, ensure you don't break any "dependencies".
+- When multiple variables are next to each other, try to organise them based on line length. Obviously, make sure you don't break any "dependencies".
     Bad:
     ```php
     $skipped = false;
@@ -57,6 +57,16 @@
     $values = $this->normalizeValues($request);
     $honeypot = Arr::get($values, 'honeypot');
     ```
+- Tests should be named after _what_ is being tested, not the tech stack powering it.
+    - Bad: `inertia_responds_with_toast_message`
+    - Good: `returns_a_toast_message`
+
+
+## Rules for PHP projects
+
+- When methods are chained fluently, all method calls should happen on their own line
+    - That is, unless it's something like `->map->thing()` which should stay on a line of its own.
+    - Also, if you're calling a relationship on a model like `$model->relationship()`, the `relationship()` bit should stay on its own line but everything after should be split onto multiple lines.
 
 
 ## Rules for Laravel projects
@@ -82,6 +92,34 @@ When creating or modifying controllers, please think about the "Cruddy by Design
 - `DELETE` `/users/{id}` - `destroy` method
 
 When something doesn't fit into one of these cases, please create an invokable controller. For example: `ExportUsersController`
+
+## Rules for writing HTML
+
+Formatting like this is bad IMO:
+
+```html
+<Card class="p-6 mb-3"
+    ><dl class="grid gap-4 sm:grid-cols-3">
+        <div>
+            <dt class="text-sm text-grey-700">Active subscriptions</dt>
+            <dd class="text-2xl font-semibold">{{ subscriptions.total }}</dd>
+        </div>
+    </dl></Card
+>
+```
+
+Instead, format it like this (watch where the arrows go):
+
+```html
+<Card class="p-6 mb-3">
+    <dl class="grid gap-4 sm:grid-cols-3">
+        <div>
+            <dt class="text-sm text-grey-700">Active subscriptions</dt>
+            <dd class="text-2xl font-semibold">{{ subscriptions.total }}</dd>
+        </div>
+    </dl>
+</Card>
+```
 
 
 ## Rules for JavaScript projects
@@ -114,6 +152,27 @@ When something doesn't fit into one of these cases, please create an invokable c
     :connections
     :is-stack-open
     ```
+- Unless there's only a single prop, `defineProps()` should be split into multiple lines:
+    Good:
+    ```js
+    const props = defineProps({ user: Object, site: Object });
+    ```
+
+    Bad:
+    ```js
+    const props = defineProps({ user: Object, site: Object, isVipCustomer: true, isRunningOldSoftware: true });
+    ```
+
+    Good:
+    ```js
+    const props = defineProps({
+        user: Object,
+        site: Object,
+        isVipCustomer: true,
+        isRunningOldSoftware: true
+    });
+    ```
+- Leave blank lines either side of a multi-line `defineProps()` or computed property.
 
 
 ## Larger tasks
