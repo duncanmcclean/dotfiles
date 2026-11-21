@@ -69,6 +69,10 @@ When a pull request contains major changes (eg. a new feature), feel free to add
 When it comes time to document the feature, it would be nice if it was as simple as "copy and pasting" the PR description, so please keep that case in mind.
 
 
+## Security fixes
+When the pull request fixes a security issue, follow the "Keep the fix quiet" section of the `security-advisory` skill. Describe the change, not why it was needed.
+
+
 ## Referencing issues/PRs
 When necessary, you may reference GitHub issues or pull requests, like so:
 
