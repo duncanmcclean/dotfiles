@@ -7,7 +7,6 @@ alias ci="c install"
 alias cr="c require"
 alias cu="c update"
 alias cg="c global"
-alias ray="c require spatie/laravel-ray"
 alias pif="./vendor/bin/pint"
 
 # Get version of installed Composer package

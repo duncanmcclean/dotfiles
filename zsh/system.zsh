@@ -9,30 +9,6 @@ alias fzilla="SSH_AUTH_SOCK=~/Library/Group\ Containers/2BUA8C4S2C.com.1password
 
 
 # ------------------------------------------------------------------------------
-# Internet Connection
-# Thanks to @jasonvarga for this snippet!
-# ------------------------------------------------------------------------------
-
-internet() {
-    disconnected=false
-
-    while ! ping 8.8.8.8 -c 1 &> /dev/null; do
-        echo '❌ No internet connection.'
-        disconnected=true
-        sleep 1;
-    done;
-
-    # Show notification only if it was ever disconnected, so you
-    # can leave the command running in the background.
-    if $disconnected; then
-        osascript -e 'display notification "Connection restored ✅" with title "Internet"'
-    fi
-
-    echo '✅ Connected to internet.'
-}
-
-
-# ------------------------------------------------------------------------------
 # Finder
 # ------------------------------------------------------------------------------
 

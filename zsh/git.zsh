@@ -15,64 +15,6 @@ alias push="git push"
 
 
 # ------------------------------------------------------------------------------
-# Tagging & Releases
-# ------------------------------------------------------------------------------
-
-alias glt='git describe --tags --abbrev=0' # git latest tag
-alias gcslt='git --no-pager log $(git describe --tags --abbrev=0)..HEAD --oneline --no-decorate --first-parent --no-merges' # git commits since latest tag
-
-# Prepare a changelog
-changelog() {
-  changelog=$(gcslt)
-
-  # Replace commit hashes with "-"
-  changelog=$(echo "$changelog" | sed 's/^[a-f0-9]\{7,\} /- /')
-
-  # Remove ticket/issue references in square brackets
-  changelog=$(echo "$changelog" | sed -e 's/\[.*\] //g')
-
-  # Remove parentheses around PR numbers
-  changelog=$(echo "$changelog" | sed -e 's/(\(#[0-9][0-9]*\))/\1/g')
-
-  # Get the authors of the last ~50 PRs
-  pull_requests=$(gh pr list --state merged --limit 50 --json number,author)
-
-  # Append username to the end of every line
-  changelog=$(while IFS= read -r line; do
-    pr_number=$(echo "$line" | sed -n 's/.*#\([0-9][0-9]*\).*/\1/p')
-
-    if [ -n "$pr_number" ]; then
-      author=$(echo "$pull_requests" | jq -r ".[] | select(.number == $pr_number) | .author.login")
-
-      # Older PRs won't be included in $pull_requests, so we need to do another request.
-      if [ -z "$author" ]; then
-        author=$(gh pr view "$pr_number" --json author | jq -r '.author.login' || echo "unknown")
-      fi
-
-      echo "$line by @$author"
-    else
-      echo "$line"
-    fi
-  done <<< "$changelog")
-
-  echo $changelog | pbcopy
-}
-
-# Create a tag & push to the remote.
-gtag() {
-    local tag=$1
-
-    # Before tagging, ensure the tag follows the same format as the last tag.
-    if [[ $(glt) == v* && $tag != v* ]]; then
-        tag="v$tag"
-    fi
-
-    git tag $tag
-    git push --tags
-}
-
-
-# ------------------------------------------------------------------------------
 # Various other Git commands...
 # Mostly borrowed from Jesse Leite's dotfiles (https://github.com/jesseleite/dotfiles/blob/master/zsh/local/git.zsh)
 # ------------------------------------------------------------------------------
@@ -89,13 +31,6 @@ checknew() {
   local selected=$(git branch -vv | fzf | awk '{print $1}' | sed "s/.* //")
   if [ -z "$selected" ]; then return; fi
   git checkout -b $selected
-}
-
-# Git checkout remote branch with fzf fuzzy search
-checkr() {
-  git fetch
-  if [ -n "$1" ]; then git checkout $1; return; fi
-  git branch --all | fzf | sed "s#remotes/[^/]*/##" | xargs git checkout
 }
 
 # Git checkout a PR with fzf fuzzy search
