@@ -17,9 +17,14 @@
     "php-lsp@claude-plugins-official": true
   },
   "awaySummaryEnabled": false,
+  "tui": "fullscreen",
   "skipDangerousModePermissionPrompt": true,
   "theme": "auto",
   "switchModelsOnFlag": true,
   "agentPushNotifEnabled": true,
-  "tui": "fullscreen"
+  "voiceEnabled": true,
+  "voice": {
+    "enabled": true,
+    "mode": "hold"
+  }
 }
