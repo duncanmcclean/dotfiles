@@ -1,6 +1,6 @@
 ---
-name: crush-issue
-description: Investigate and fix a GitHub issue, Linear issue or Sentry error on its own branch, then refine and review the fix before handing it over. Use when the user gives you an issue number or a GitHub, Linear or Sentry link to fix, or says "crush issue 1234". Given several issues, spins up an agent per issue.
+name: fix-issue
+description: Investigate and fix a GitHub issue, Linear issue or Sentry error on its own branch, then refine and review the fix before handing it over. Use when the user gives you an issue number or a GitHub, Linear or Sentry link to fix, or says "fix issue 1234". Given several issues, spins up an agent per issue.
 ---
 
 Investigate and fix the issue I've provided.

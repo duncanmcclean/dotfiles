@@ -15,5 +15,5 @@ Todos: "add a todo" or "what's left?" means Solo todos (`todo_create`, `_list`, 
 
 Timers: "remind me in 20 minutes", "check back every minute" or "ping me when that's done" means a Solo timer (`timer_set`, `_list`, `_cancel`). Never sleep or poll in a Bash loop instead. A timer's message arrives as a fresh turn, so make it self-contained.
 
-Naming: label every agent and process you spawn with the branch it belongs to (eg. `crush #1234 (1234)`), so its work can be traced and cleaned up later.
+Naming: label every agent and process you spawn with the branch it belongs to (eg. `fix #1234 (1234)`), so its work can be traced and cleaned up later.
 CONTEXT
