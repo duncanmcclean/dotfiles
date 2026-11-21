@@ -29,16 +29,9 @@
     ~/.codex/config.toml: ai/codex/config.toml
     ~/.config/starship.toml: starship/starship.toml
     ~/.hammerspoon: hammerspoon
-    ~/.vimrc: vim/.vimrc
     ~/.zshrc: zsh/.zshrc
 - create:
     - ~/Code
-    - ~/Code/Freelance
-    - ~/Code/OpenSource
-    - ~/Code/Personal
-    - ~/Code/SideProjects
-    - ~/Code/Statamic
-    - ~/Code/Throwaway
 - shell:
   - description: Hushing login
     command: "[ -f ~/.hushlogin ] || touch ~/.hushlogin"
@@ -72,7 +65,7 @@
     command: "command -v herd > /dev/null || { echo 'Open Herd, then re-run ./install'; exit 1; }"
     stdout: true
   - description: Add to Laravel Herd's paths
-    command: "herd park ~/Code/Freelance && herd park ~/Code/OpenSource && herd park ~/Code/Personal && herd park ~/Code/SideProjects && herd park ~/Code/Statamic && herd park ~/Code/Throwaway"
+    command: "herd park ~/Code"
   - description: Link http directory
     command: "cd ~/.dotfiles/http && herd link duncan"
 - shell:

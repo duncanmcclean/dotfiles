@@ -1,9 +1,9 @@
 <?php
 
 /**
- * Opens a local Git repository or worktree in Tower.app
+ * Opens a local Git repository in Tower.app
  *
- * Usage: http://duncan.test/tower.php?path=/Users/duncan/Code/Statamic/cms/worktrees/forms-2
+ * Usage: http://duncan.test/tower.php?path=/Users/duncan/Code/cms
  */
 
 const HOME = '/Users/duncan';

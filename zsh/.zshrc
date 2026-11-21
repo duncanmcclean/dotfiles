@@ -70,4 +70,4 @@ eval "$(zoxide init zsh)"
 # Tether
 # ------------------------------------------------------------------------------
 
-export TETHER_SANDBOX_DIR="$HOME/Code/Throwaway"
+export TETHER_SANDBOX_DIR="$HOME/Code"

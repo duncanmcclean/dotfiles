@@ -10,7 +10,7 @@ alias fixcms="composer reinstall statamic/cms && rm -rf public/vendor/statamic p
 # ------------------------------------------------------------------------------
 
 pfresh() {
-    cd ~/Code/Throwaway
+    cd ~/Code
     statamic new $1 --no-interaction
     cd $1
     puser
@@ -23,7 +23,7 @@ pfresh() {
     fi
 
     echo ""
-    echo "Site created at ~/Code/Statamic/$1"
+    echo "Site created at ~/Code/$1"
     echo "Site: http://$1.test"
     echo "Control Panel: http://$1.test/cp"
 }

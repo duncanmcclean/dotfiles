@@ -18,8 +18,8 @@ url = "https://api.fastmail.com/mcp"
 
 [mcp_servers.freeagent]
 command = "php"
-args = ["/Users/duncan/Code/SideProjects/freeagent-mcp/artisan", "mcp:start", "freeagent"]
-cwd = "/Users/duncan/Code/SideProjects/freeagent-mcp"
+args = ["/Users/duncan/Code/freeagent-mcp/artisan", "mcp:start", "freeagent"]
+cwd = "/Users/duncan/Code/freeagent-mcp"
 startup_timeout_sec = 20
 tool_timeout_sec = 120
 default_tools_approval_mode = "writes"

@@ -6,7 +6,7 @@ oss() {
     GH_REPO=$1
     PACAKGE_VENDOR=`echo $1 | cut -d"/" -f1`
     PACKAGE_NAME=`echo $1 | cut -d"/" -f2`
-    CLONE_LOCATION=~/Code/OpenSource/$PACKAGE_NAME
+    CLONE_LOCATION=~/Code/$PACKAGE_NAME
 
     # Fork & clone repo
     gh repo fork $GH_REPO $CLONE_LOCATION --remote=true --clone=true

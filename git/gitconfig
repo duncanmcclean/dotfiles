@@ -33,7 +33,10 @@
 [include]
 	path = ~/.ssh/.gitconfig-signingkey
 
-[includeIf "gitdir:~/Code/Statamic/"]
+[includeIf "hasconfig:remote.*.url:git@github.com:statamic/**"]
+	path = ~/.gitconfig-statamic
+
+[includeIf "hasconfig:remote.*.url:git@github.com:statamic-rad-pack/**"]
 	path = ~/.gitconfig-statamic
 
 [url "git@github.com:"]
