@@ -5,18 +5,18 @@ description: Makes the same change across multiple repositories.
 
 I am a Software Developer at Statamic. I maintain various open-source projects (first-party addons, first-party starter kits, and my own addons).
 
-Even so often, I need to make a bulk change across all of the repositories. This skill is intended to help make that process easier.
+Every so often, I need to make a bulk change across all of the repositories. This skill is intended to help make that process easier.
 
 ## 1. Select the projects
 
 There are three groups of projects I might want you to update:
 
 - First-party addons
-  All located in `~/Code/Statamic`. `audit-log`, `collaboration`, `eloquent-driver`, `forms-pro`, `importer`, `mailables-viewer`,  `migrator`, `podcast-categories`, `seo-pro`, `sidecar`, `ssg` and `wikilinks`
+  All located in `~/Code/Statamic`. `audit-log`, `collaboration`, `eloquent-driver`, `forms-pro`, `importer`, `mailables-viewer`,  `migrator`, `podcast-categories`, `runway`, `seo-pro`, `sidecar`, `ssg` and `wikilinks`
 - First-party starter kits
   All located in `~/Code/Statamic`. Repositories that start with `starter-kit-`
 - My own addons
-  Most of which are located in `~/Code/SideProjects`. `cookie-notice`, `guest-entries`, `simple-commerce`, `statamic-cargo` and `~/Code/Statamic/Runway`
+  All located in `~/Code/SideProjects`. `cookie-notice`, `guest-entries`, `simple-commerce` and `statamic-cargo`
 
 When I execute this skill, you should ask me which group of projects to target.
 
