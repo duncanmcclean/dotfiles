@@ -1,11 +1,11 @@
 ---
 name: fix-issue
-description: Investigate and fix a GitHub issue, Linear issue or Sentry error on its own branch, then refine and review the fix before handing it over. Use when the user gives you an issue number or a GitHub, Linear or Sentry link to fix, or says "fix issue 1234". Given several issues, spins up an agent per issue.
+description: Investigate and fix a GitHub issue, Linear issue or Sentry error on its own branch, then refine and review the fix before handing it over. Use when the user gives you an issue number or a GitHub, Linear or Sentry link to fix, or says "fix issue 1234". Inside Solo, spins up an agent per issue.
 ---
 
 Investigate and fix the issue I've provided.
 
-Always spin up a separate agent to do the work, even for a single issue — one agent per issue, each following the rest of this skill. Keep this session free for me.
+Inside Solo, always spin up a separate agent to do the work, even for a single issue — one agent per issue, each following the rest of this skill. Keep this session free for me. Otherwise, do the work yourself.
 
 ## Where the issue lives
 
@@ -27,7 +27,7 @@ When you identify an issue as "user error" (or, for a Sentry error, expected beh
 
 Create a branch named after the issue (see above), based off the default branch, and do all of your work on it.
 
-**Important:** When the issue links a reproduction repository, feel free to clone it down to `~/Code`, name it `[repo]-[branch]`, install Composer dependencies and use that repo as this issue's sandbox.
+**Important:** When the issue links a reproduction repository, feel free to clone it, install Composer dependencies and use that repo as this issue's sandbox. When `~/Code` exists, clone it down to there and name it `[repo]-[branch]`.
 
 ## Before finishing
 
@@ -49,7 +49,7 @@ Don't skip these because the fix is small. They're the last thing standing betwe
 Respond with a summary containing (in this order):
 
 - Link to the GitHub issue, Linear issue or Sentry error
-- Link to open the repository in Tower.app (follow the `tower` skill — don't open it yourself)
+- Link to open the repository in Tower.app, when you have the `tower` skill (follow it — don't open it yourself)
 - The branch name
 - Summary of the issue and what you've changed
 - Anything the review turned up that you didn't act on

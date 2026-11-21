@@ -2,7 +2,7 @@
 
 set -euo pipefail
 
-SOURCE_PATH="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/skills"
+SOURCE_PATH="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/skills"
 CHECKOUTS_PATH="$HOME/.local/share/amp-user-skills"
 
 accounts=(
@@ -10,7 +10,17 @@ accounts=(
     "duncan@statamic.com"
 )
 
+localSkills=(
+    "statamic-release"
+    "sync-statamic-statamic"
+    "synced"
+    "tower"
+    "vscode"
+)
+
 excludedSkills() {
+    printf '%s\n' "${localSkills[@]}"
+
     case "$1" in
         duncan@statamic.com) echo "review" ;;
     esac

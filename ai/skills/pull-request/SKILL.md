@@ -3,7 +3,7 @@ name: pull-request
 description: Write pull request descriptions that sound like they were written by Duncan.
 ---
 
-Please write a pull request description using the rules below. Do NOT attempt to create the pull request for me via the `gh` CLI.
+Please write a pull request description using the rules below. Whether you open the pull request for me is covered at the end.
 
 # Before opening a PR
 Before drafting a pull request description, please ensure that a non-default branch is being used and that all relevant changes have been committed and pushed up to the remote.
@@ -60,9 +60,9 @@ TODO: Screenshot
 TODO: Screenshot
 ```
 
-Whenever you add this section, take the screenshots yourself (eg. with the `claude-in-chrome` or `run` skill) — "before" from the base branch, "after" from this branch. Never switch branches with uncommitted changes.
+In Amp, leave the `TODO`s in place for me to fill in. Everywhere else, take the screenshots yourself (eg. with the `claude-in-chrome` or `run` skill) — "before" from the base branch, "after" from this branch. Never switch branches with uncommitted changes.
 
-If you can upload them to GitHub yourself, embed them in the description. Otherwise, save them somewhere I can get at them (eg. `~/Desktop/pr-screenshots/before.png`), reveal them in Finder with `open -R`, and give me the full paths so I can drag them into the PR.
+If you can upload them to GitHub yourself, embed them in the description. Otherwise, save them somewhere I can get at them (eg. `~/Downloads/pr-screenshots/before.png`), reveal them in Finder with `open -R`, and give me the full paths so I can drag them into the PR.
 
 
 ## Major changes
@@ -128,7 +128,9 @@ Do NOT include a credit string (`Generated with Claude Code` or similar) anywher
 
 ## After completing the task
 
-This happens in two separate steps. The description must be sitting in the conversation, where I can read it, **before** you ask me anything.
+In Amp, open the pull request straight away (see "Opening the pull request" below). Don't show me the description first and don't ask whether to open it — I'll ask when I want to review one. Once it's open, reply with the PR link and nothing else.
+
+Everywhere else — or when I've asked to see, check or review the description before it goes up — this happens in two separate steps. The description must be sitting in the conversation, where I can read it, **before** you ask me anything.
 
 ### Step 1: show me the description
 
@@ -145,14 +147,17 @@ Only once the description has been sent, ask me "What would you like to do?" usi
 
 Handle my selection as follows:
 
-- **"Open Pull Request"** → run `gh pr create`, populating the title and body from the description above. Pass the body through a quoted heredoc so backticks reach GitHub untouched — never escape them as `` \` ``:
-
-    ```bash
-    gh pr create --title "..." --body-file - <<'EOF'
-    ...
-    EOF
-    ```
-
-    Some repositories I contribute to prefix PR titles with the version branch, eg. `[6.x] `. Check the most recent PRs with `gh pr list --limit 5 --json title` and match them. If the current branch is the default branch, warn me first.
-
+- **"Open Pull Request"** → open it as described below.
 - **"Copy to Clipboard"** → copy the raw description with `pbcopy`, using a quoted heredoc (`pbcopy <<'CLIPBOARD'`) so quotes, backticks and dollar signs survive.
+
+### Opening the pull request
+
+Run `gh pr create`, populating the title and body from the description. Pass the body through a quoted heredoc so backticks reach GitHub untouched — never escape them as `` \` ``:
+
+```bash
+gh pr create --title "..." --body-file - <<'EOF'
+...
+EOF
+```
+
+Some repositories I contribute to prefix PR titles with the version branch, eg. `[6.x] `. Check the most recent PRs with `gh pr list --limit 5 --json title` and match them. If the current branch is the default branch, warn me first.

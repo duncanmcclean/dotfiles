@@ -41,7 +41,8 @@ The user may provide a PR number (e.g. `14263`), or the path of a checkout to re
      The base branch is the default branch (`origin/HEAD`) unless the user names another; the merge base is `git merge-base HEAD origin/<base>`. `git diff <merge-base>` covers commits and uncommitted changes to tracked files in one diff; read untracked files in full.
    - **Step 4** — there's no CI or merge state to check. Skip it, and never use the `, pending CI` qualifier. If the branch obviously conflicts with the base (`git merge-tree --write-tree origin/<base> HEAD` reports conflicts), that's still a Critical finding.
    - **Step 5** — name the agent `"review <branch>"`, and send `/review` with the absolute path of the checkout instead of a PR number, so the spawned agent reviews the same working copy. Find its scratchpad by `<branch> Review`.
-   - **Step 10** — name the scratchpad `<branch> Review`. `Reviewed at` is the short `HEAD` sha, plus `+ uncommitted changes` when there are any, and the current timestamp. `Author` is the git user. Omit `URL`. Purpose comes from the commit messages and whatever the user told you, since there's no PR body.
+   - **Step 7** — purpose comes from the commit messages and whatever the user told you, since there's no PR body.
+   - **Step 10** — name the scratchpad `<branch> Review`. `Reviewed at` is the short `HEAD` sha, plus `+ uncommitted changes` when there are any, and the current timestamp. `Author` is the git user. Omit `URL`.
    - **Step 12** — there's nothing to post to.
 
 2. **Determine the repository**:
@@ -81,6 +82,8 @@ The user may provide a PR number (e.g. `14263`), or the path of a checkout to re
    Reflect this in your verdict: red CI, required checks that never ran, or merge conflicts each independently block a "Mergeable" verdict outright. **Pending/in-progress CI does not** — it doesn't turn a clean PR into "Needs changes"; it just marks the verdict as pending CI (see step 9). A branch merely being behind (with its required checks still green) does **not** block anything either.
 
 5. **Pick the model, then hand off to a fresh session.** Reviews run in their own Solo agent, so the review gets a clean context and the right model, and this session stays free. You know which model you are from your system context.
+
+   In Amp, skip this step. Run the review here, on the model you're on.
 
    **Pick the model.** If you were told which model to use — by the user, or by whoever spawned you — use that and don't second-guess it. Otherwise, judge it from the PR:
 

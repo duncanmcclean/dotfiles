@@ -18,7 +18,7 @@ git branch --show-current
 git status --porcelain
 ```
 
-- If a remote points to `statamic/cms`, stop. The `statamic-release` skill should be used instead.
+- If a remote points to `statamic/cms`, stop. Core releases have their own process — the `statamic-release` skill, when you have it.
 - Trust `gh repo view` for the default branch. In some repos `master` is the next major version, not the default.
 - If the working tree is dirty, stop and ask me whether to continue. The release branch would inherit those changes, and switching branches would carry them along.
 - If the current branch isn't the default branch, check it out. Releases always start from the default branch.
@@ -98,12 +98,14 @@ Tell me:
 - Anything noteworthy from the changelog skill's own summary, like commits it skipped or titles it reworded.
 - That you're watching the PR and will trigger the release as soon as I merge it.
 
-Then use a timer to check the PR's state every minute or so, rather than a sleep loop. It's a repeating timer, since it needs to survive however long I take to review. Make the body self-contained, since it arrives as a fresh turn:
+Then check the PR's state every minute or so, rather than in a sleep loop. Inside Solo, use a repeating timer. In Amp, follow the `building-schedules` skill to give this thread a recurring check. Either way, it needs to survive however long I take to review. Make each check self-contained, since it arrives as a fresh turn:
 
-> Check the state of PR #123 in ~/Code/statamic/some-addon with `gh pr view 123 --json state -q .state`. If it's still open, do nothing. Otherwise, cancel this timer and carry on from step 8 of the `addon-release` skill.
+> Check the state of PR #123 in statamic/some-addon with `gh pr view 123 --repo statamic/some-addon --json state -q .state`. If it's still open, do nothing. Otherwise, cancel this timer (or remove this schedule) and carry on from step 8 of the `addon-release` skill.
 
 - `MERGED` means go. Carry on to step 9.
-- `CLOSED` means I've abandoned the release. Cancel the timer, tell me, and don't touch the branch.
+- `CLOSED` means I've abandoned the release. Cancel the timer or schedule, tell me, and don't touch the branch.
+
+If you can't set either, tell me to say "pr merged" once I've merged it, and stop there.
 
 ## 9. Trigger the release workflow
 
@@ -130,9 +132,17 @@ sleep 10
 gh run list --workflow=release.yml --limit 1 --json databaseId,status,url -q '.[0]'
 ```
 
-Then watch it. Builds can take several minutes, so set a timer rather than a foreground command that might time out:
+Then watch it. Builds can take several minutes, so inside Solo, set a timer rather than a foreground command that might time out:
 
-> Check release run <run-id> in ~/Code/statamic/some-addon with `gh run view <run-id> --json status,conclusion`. If it hasn't completed, set another 1 minute timer with this same message. Otherwise, carry on from step 10 of the `addon-release` skill.
+> Check release run <run-id> in statamic/some-addon with `gh run view <run-id> --repo statamic/some-addon --json status,conclusion`. If it hasn't completed, set another 1 minute timer with this same message. Otherwise, carry on from step 10 of the `addon-release` skill.
+
+Outside Solo:
+
+```sh
+gh run watch <run-id> --exit-status
+```
+
+If the command times out before the run finishes, run it again. Once it's done, check the conclusion with `gh run view <run-id> --json status,conclusion`.
 
 - If the conclusion is anything other than `success`, stop. Link the run, pull the failed step's log with `gh run view <run-id> --log-failed` and tell me what went wrong. Leave the `release` branch alone, it may be needed to retry.
 - Only continue once the run succeeded.

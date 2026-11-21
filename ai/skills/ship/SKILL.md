@@ -41,17 +41,19 @@ Give me the link to the pull request.
 
 If we've discussed a Linear issue in this conversation, attach the pull request to it with the Linear MCP's `create_attachment` tool, so the work stays tracked. Use the PR's URL and title.
 
-Skip this step when there's no Linear issue.
+Skip this step when there's no Linear issue. When there is one but the Linear MCP isn't connected, give me the PR's link to attach myself.
 
 ## 6. Watch CI
 
 Once the PR is open, keep an eye on its GitHub Actions checks and fix anything that breaks, without stopping to ask.
 
-Use a timer to check back every minute or so, rather than a sleep loop. Make the timer's body self-contained, since it arrives as a fresh turn: the repository path, the PR number and what to do next. For example:
+Inside Solo, use a timer to check back every minute or so, rather than a sleep loop. Make the timer's body self-contained, since it arrives as a fresh turn: the repository path, the PR number and what to do next. For example:
 
-> Check CI on PR #123 in ~/Code/statamic/cms with `gh pr checks 123`. If anything is still pending, set another 1 minute timer with this same message. Otherwise, follow step 6 of the `ship` skill.
+> Check CI on PR #123 in ~/Code/cms with `gh pr checks 123`. If anything is still pending, set another 1 minute timer with this same message. Otherwise, follow step 6 of the `ship` skill.
 
-If there are still no checks after a couple of timers, the repository doesn't run CI on PRs, so stop checking.
+Outside Solo, wait for the checks with `gh pr checks <number> --watch`, rather than a sleep loop.
+
+If there are still no checks after a couple of minutes, the repository doesn't run CI on PRs, so stop checking.
 
 When the checks finish:
 
