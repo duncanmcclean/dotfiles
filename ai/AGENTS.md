@@ -10,13 +10,11 @@
 - Do what is right, not what is easy.
 - Code should read like prose.
 - Never run the whole test suite locally. Run the tests relevant to your change and rely on CI for the rest.
-- In packages (statamic/cms, addons), make changes in a worktree (follow the `worktree` skill) rather than the main checkout unless I say otherwise. Only trivial changes, like fixing a typo, can skip it. Laravel apps are worked on in the main checkout — never create worktrees for them.
 
 
 ## Git
 
 - Never perform destructive Git operations without me **explicitly** asking.
-- When I say something has been merged and we've been working in a worktree, clean up the worktree and its local branch straight away (follow the `destroy-worktree` skill). Me saying it's merged counts as asking.
 - When I ask you to commit changes for me, please follow these rules:
   - Write commit messages in lowercase.
   - Use backticks (```) when mentioning class names, methods or config options.

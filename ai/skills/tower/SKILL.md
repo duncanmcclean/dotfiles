@@ -1,6 +1,6 @@
 ---
 name: tower
-description: Open a Git repository or worktree in Tower.app, or produce a link that opens it. Use when the user says "open in tower", "open this in tower", "tower", or when another skill asks for a Tower link in its summary.
+description: Open a Git repository in Tower.app, or produce a link that opens it. Use when the user says "open in tower", "open this in tower", "tower", or when another skill asks for a Tower link in its summary.
 ---
 
 Open a repository in Tower.app.
@@ -12,8 +12,6 @@ Use the path the user gave. Otherwise, use the root of the repository you're wor
 ```sh
 git rev-parse --show-toplevel
 ```
-
-Inside a worktree, that resolves to the worktree itself (eg. `~/Code/Statamic/cms/worktrees/1234`) rather than the main checkout, which is what we want.
 
 ## Opening it yourself
 

@@ -10,13 +10,13 @@ description: >-
 
 # Review Pull Request
 
-Review a single GitHub pull request by number — or, before a PR exists, the local working copy of the session's checkout or worktree. Prioritize bugs, behavioral regressions, security issues, and missing tests.
+Review a single GitHub pull request by number — or, before a PR exists, the local working copy of the session's checkout. Prioritize bugs, behavioral regressions, security issues, and missing tests.
 
 Output has up to three parts: **Findings** — things that should change before this merges, **Observations** — things worth knowing that don't block anything, and **Highlights** — good decisions or good coverage worth acknowledging, with no latent concern attached. Only Findings affect the verdict. On a good PR, Findings is empty. That is the expected outcome of a review, not a failed one.
 
 ## Arguments
 
-The user may provide a PR number (e.g. `14263`), or the path of a checkout or worktree to review in local mode. Parse from the user's message or `$ARGUMENTS`.
+The user may provide a PR number (e.g. `14263`), or the path of a checkout to review in local mode. Parse from the user's message or `$ARGUMENTS`.
 
 ## Instructions
 
@@ -29,7 +29,7 @@ The user may provide a PR number (e.g. `14263`), or the path of a checkout or wo
    - If that fails (no PR for the current branch), switch to **local mode** and review the working copy instead (see "Local mode" below).
    - If there's nothing local to review either — no commits ahead of the base branch and no uncommitted changes — **stop and ask the user for a PR number**. Do not guess.
 
-   **Local mode.** The review covers everything the branch would bring to a PR: commits ahead of the base branch, plus staged, unstaged and untracked changes. Run every git command against the session's checkout or worktree — the directory you're working in, not the main checkout. The rest of this skill still applies, with these substitutions:
+   **Local mode.** The review covers everything the branch would bring to a PR: commits ahead of the base branch, plus staged, unstaged and untracked changes. Run every git command against the session's checkout — the directory you're working in. The rest of this skill still applies, with these substitutions:
    - **Step 3** — fetch the local diff instead (in parallel):
      ```bash
      git rev-parse --abbrev-ref HEAD
@@ -40,7 +40,7 @@ The user may provide a PR number (e.g. `14263`), or the path of a checkout or wo
      ```
      The base branch is the default branch (`origin/HEAD`) unless the user names another; the merge base is `git merge-base HEAD origin/<base>`. `git diff <merge-base>` covers commits and uncommitted changes to tracked files in one diff; read untracked files in full.
    - **Step 4** — there's no CI or merge state to check. Skip it, and never use the `, pending CI` qualifier. If the branch obviously conflicts with the base (`git merge-tree --write-tree origin/<base> HEAD` reports conflicts), that's still a Critical finding.
-   - **Step 5** — name the agent `"review <branch>"`, and send `/review` with the absolute path of the checkout or worktree instead of a PR number, so the spawned agent reviews the same working copy. Find its scratchpad by `<branch> Review`.
+   - **Step 5** — name the agent `"review <branch>"`, and send `/review` with the absolute path of the checkout instead of a PR number, so the spawned agent reviews the same working copy. Find its scratchpad by `<branch> Review`.
    - **Step 10** — name the scratchpad `<branch> Review`. `Reviewed at` is the short `HEAD` sha, plus `+ uncommitted changes` when there are any, and the current timestamp. `Author` is the git user. Omit `URL`. Purpose comes from the commit messages and whatever the user told you, since there's no PR body.
    - **Step 12** — there's nothing to post to.
 

@@ -1,6 +1,6 @@
 ---
 name: crush-issue
-description: Investigate and fix a GitHub issue, Linear issue or Sentry error in its own worktree, then refine and review the fix before handing it over. Use when the user gives you an issue number or a GitHub, Linear or Sentry link to fix, or says "crush issue 1234". Given several issues, spins up an agent per issue.
+description: Investigate and fix a GitHub issue, Linear issue or Sentry error on its own branch, then refine and review the fix before handing it over. Use when the user gives you an issue number or a GitHub, Linear or Sentry link to fix, or says "crush issue 1234". Given several issues, spins up an agent per issue.
 ---
 
 Investigate and fix the issue I've provided.
@@ -23,13 +23,11 @@ Read through the issue along with any comments. For a Sentry error, that means t
 
 When you identify an issue as "user error" (or, for a Sentry error, expected behaviour that shouldn't be fixed), describe the reported issue to me, explain why and draft a comment for me to post to GitHub or Linear. Never post comments, or change an issue's status, yourself.
 
-## Work in a worktree
+## Work on a branch
 
-In a package, follow the `worktree` skill: create a worktree with `tether worktree new [branch]` and do all of your work in there, testing against the worktree's own sandbox site. This keeps the fix isolated from other issues being fixed alongside it, and from what I'm working on in the main checkout.
+Create a branch named after the issue (see above), based off the default branch, and do all of your work on it.
 
-In a Laravel app, there are no worktrees — create the branch in the main checkout and work there.
-
-**Important:** When the issue links a reproduction repository, feel free to clone it down to `~/Code/Throwaway`, name it `[repo]-[branch]`, install Composer dependencies and use that repo as this issue's sandbox.
+**Important:** When the issue links a reproduction repository, feel free to clone it down to `~/Code`, name it `[repo]-[branch]`, install Composer dependencies and use that repo as this issue's sandbox.
 
 ## Before finishing
 
@@ -51,9 +49,10 @@ Don't skip these because the fix is small. They're the last thing standing betwe
 Respond with a summary containing (in this order):
 
 - Link to the GitHub issue, Linear issue or Sentry error
-- Link to open the worktree in Tower.app (follow the `tower` skill — don't open it yourself), or the branch name in a Laravel app
+- Link to open the repository in Tower.app (follow the `tower` skill — don't open it yourself)
+- The branch name
 - Summary of the issue and what you've changed
 - Anything the review turned up that you didn't act on
 - Reproduction steps
   - When possible, please perform any set up steps in the sandbox site beforehand to streamline my review
-- Link to the sandbox site (packages only)
+- Link to the sandbox site (if there is one)
