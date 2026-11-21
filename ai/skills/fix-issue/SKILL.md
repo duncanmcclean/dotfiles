@@ -49,7 +49,6 @@ Don't skip these because the fix is small. They're the last thing standing betwe
 Respond with a summary containing (in this order):
 
 - Link to the GitHub issue, Linear issue or Sentry error
-- Link to open the repository in Tower.app, when you have the `tower` skill (follow it — don't open it yourself)
 - The branch name
 - Summary of the issue and what you've changed
 - Anything the review turned up that you didn't act on

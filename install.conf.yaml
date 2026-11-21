@@ -66,8 +66,6 @@
     stdout: true
   - description: Add to Laravel Herd's paths
     command: "herd park ~/Code"
-  - description: Link http directory
-    command: "cd ~/.dotfiles/http && herd link duncan"
 - shell:
   - description: Installing global Composer packages
     command: "composer global install"
