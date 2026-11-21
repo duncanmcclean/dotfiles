@@ -11,7 +11,6 @@ accounts=(
 )
 
 localSkills=(
-    "statamic-release"
     "sync-statamic-statamic"
     "synced"
     "tower"
@@ -22,6 +21,7 @@ excludedSkills() {
     printf '%s\n' "${localSkills[@]}"
 
     case "$1" in
+        duncan@doublethree.digital) echo "statamic-release" ;;
         duncan@statamic.com) echo "review" ;;
     esac
 }

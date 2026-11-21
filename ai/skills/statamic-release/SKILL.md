@@ -1,10 +1,10 @@
 ---
 name: statamic-release
 description: >-
-  Prepare a Statamic release: create a `release` branch in its own worktree
-  off the up-to-date default branch, and generate the changelog entry. Use when
-  the user says "prepare a release", "start a release", "cut a release", or "do
-  a statamic release". Only operates inside the statamic/cms repo. Stops before
+  Prepare a Statamic release: create a `release` branch off the up-to-date
+  default branch, and generate the changelog entry. Use when the user says
+  "prepare a release", "start a release", "cut a release", or "do a statamic
+  release". Only operates inside the statamic/cms repo. Stops before
   committing, pushing, tagging, or opening a PR.
 ---
 
@@ -25,69 +25,65 @@ This skill has two phases, run at different times:
 # Phase A: prepare the release
 
 Gets the repo into a state where a release PR *could* be opened: a fresh
-`release` branch, checked out in its own worktree at `worktrees/release`,
-branched from the up-to-date default branch, with the new version's entry
-written into `CHANGELOG.md`.
-
-Everything happens in the worktree, so the main checkout is never touched — it
-can be on any branch and have uncommitted changes.
+`release` branch, branched from the up-to-date default branch, with the new
+version's entry written into `CHANGELOG.md`.
 
 This phase deliberately stops before committing. The user reviews the changelog
 diff, then commits and opens the PR themselves (or asks for `commit` /
-`create-pull-request`). **Do not commit, push, tag, or open a PR** as part of
+`pull-request`). **Do not commit, push, tag, or open a PR** as part of
 Phase A, even if the run went perfectly.
 
 ## 1. Guard: must be in statamic/cms
 
 ```bash
 git remote -v
-ROOT=$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")
 DEFAULT=$(gh repo view --json defaultBranchRef -q .defaultBranchRef.name)
+git status --porcelain
 ```
 
 - If no remote points to `statamic/cms`, **stop** — this skill only works there.
 - Note that `master` in this repo is the *next major* branch, not the default.
   Trust `gh repo view`, not intuition.
-- `$ROOT` is the main checkout, even when run from inside another worktree.
-- The current branch and working tree state don't matter; the worktree is
-  branched from `origin/$DEFAULT`, not from whatever is checked out.
+- If the working tree is dirty, **stop and ask the user whether to continue**.
+  The release branch would inherit those changes, and switching branches would
+  carry them along.
 
 ## 2. Sync
 
 ```bash
-git fetch origin "$DEFAULT" --tags
+git checkout "$DEFAULT"
+git pull
+git fetch origin --tags
 ```
 
+Releases always start from the default branch. If `git pull` isn't a clean
+fast-forward, **stop and tell the user** — don't merge or rebase around it.
+
 Tags are needed: the release workflow tags a separate "Build assets" commit
-that isn't an ancestor of the branch, so tags sit off-branch. Never use
-`--depth` — it makes the shared repo shallow.
+that isn't an ancestor of the branch, so tags sit off-branch and don't come
+down with a plain pull. Never use `--depth` — it makes the repo shallow.
 
-## 3. Check no `release` branch or worktree exists yet
+## 3. Check no `release` branch exists yet
 
-All three places. They're supposed to be cleaned up after each release, but
-might not have been:
+Both places. It's supposed to be cleaned up after each release, but might not
+have been:
 
 ```bash
 git branch --list release
 git ls-remote --heads origin release
-git worktree list
-ls -d "$ROOT/worktrees/release" 2>/dev/null
 ```
 
-If **any** returns anything relevant, **stop and ask the user what to do**.
-Don't delete, reuse, reset, or branch off it. A leftover `release` branch or
-worktree usually means a previous release is still in flight.
+If **either** returns anything, **stop and ask the user what to do**. Don't
+delete, reuse, reset, or branch off it. A leftover `release` branch usually
+means a previous release is still in flight.
 
-## 4. Create the worktree
+## 4. Create the branch
 
 ```bash
-git worktree add -b release "$ROOT/worktrees/release" "origin/$DEFAULT"
+git checkout -b release
 ```
 
-Use plain `git worktree add` rather than `tether worktree new` — a release
-doesn't need a sandbox. Run every remaining Phase A command with
-`$ROOT/worktrees/release` as the working directory. No `composer install` /
-`npm ci` — the changelog only needs `git` and `gh`.
+No `composer install` / `npm ci` — the changelog only needs `git` and `gh`.
 
 ## 5. Generate the changelog
 
@@ -96,8 +92,7 @@ Invoke the **`changelog`** skill (project-scoped — it lives in
 how to find the commits since the last tag, dedupe 5.x merges, categorize,
 pick the version number, and insert the entry into `CHANGELOG.md`.
 
-Don't reimplement or paraphrase its logic here — read and follow it. Run it
-from inside the release worktree so `CHANGELOG.md` is edited there.
+Don't reimplement or paraphrase its logic here — read and follow it.
 
 If it refuses to run because of `disable-model-invocation`, tell the user; that
 flag has to be off for this skill to chain it.
@@ -108,7 +103,6 @@ flag has to be off for this skill to chain it.
 - Counts: entries under "What's new" / "What's fixed".
 - Anything noteworthy from the changelog skill's own summary — commits skipped
   and why, titles reworded, judgment calls on categorization.
-- Worktree path (`$ROOT/worktrees/release`).
 - Remind the user nothing is committed, and that the release branch and
   changelog diff are theirs to review.
 
@@ -116,7 +110,7 @@ flag has to be off for this skill to chain it.
 
 Only when the user says to:
 
-- Commit and push from inside the release worktree.
+- Commit and push the `release` branch.
 - `CHANGELOG.md` gets its own commit, with the message `changelog`.
 - Anything else is committed atomically.
 - The pull request title matches previous release PRs:
@@ -165,24 +159,15 @@ gh release view v<version> --json tagName,createdAt,isLatest
   release branch may still be needed to retry.
 - Only continue when the run concluded `success` **and** the release exists.
 
-## 3. Remove the worktree and branch
-
-From the main checkout (not the worktree):
+## 3. Delete the release branch
 
 ```bash
-git worktree remove --force "$ROOT/worktrees/release"
-git branch -D release
-git worktree list
+git checkout "$DEFAULT" && git branch -D release && git pull
 ```
 
-`--force` covers untracked or ignored leftovers in the worktree; `-D` is a force
-delete, which is right here: the branch was merged via squash or merge commit,
-so `-d` may not recognise it as merged. Don't use `rm` on the directory — it can
-silently no-op; verify with `git worktree list` that the worktree is gone.
-
-The main checkout's branch is left alone. If it's the default branch from Phase
-A step 1 (don't assume `6.x`), `git pull` to bring it up to date; otherwise just
-mention it.
+`$DEFAULT` is the default branch from Phase A step 1 — don't assume `6.x`.
+`-D` is a force delete, which is right here: the branch was merged via squash
+or merge commit, so `-d` may not recognise it as merged.
 
 ## 4. Pull the tag down
 
@@ -213,14 +198,16 @@ remote branch unprompted.
 Only for a minor release (`vX.Y.0`). Patch releases (`vX.Y.Z`, Z > 0) don't
 get documented — skip this step entirely for those.
 
-Spin up a Claude agent in the `docs` project, named
-`"<version>: document-release"`, and send it `/document-release`.
+Hand the documentation off to the `docs` project, named
+`"<version>: document-release"`, and send it `/document-release`. Inside Solo,
+that's a Solo agent in the `docs` project. In Amp, that's a new thread in the
+`docs` project.
 
 Don't wait for it to finish — it does its own research, commits, and opens a
-PR independently. Just confirm the agent spawned and started.
+PR independently. Just confirm it spawned and started.
 
 ## 7. Report
 
-Version released, that the workflow succeeded, worktree and branch removed, tag
-now local, and which branch the main checkout is on. If it was a minor release, note that the
-`document-release` agent was kicked off in the `docs` project.
+Version released, that the workflow succeeded, release branch deleted and tag
+now local. If it was a minor release, note that `document-release` was kicked
+off in the `docs` project.
