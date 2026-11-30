@@ -124,12 +124,6 @@ Instead, format it like this (watch where the arrows go):
 ```
 
 
-## Rules for JavaScript projects
-
-- Please don't run Vite commands, like `npm run dev` or `npm run build`. I usually already have the Vite server running.
-- When running tests with Vitest, please ensure the Chromium instance opens in the background.
-
-
 ## Rules for Vue projects
 
 - Vue components using the Composition API should be organised as follows:
