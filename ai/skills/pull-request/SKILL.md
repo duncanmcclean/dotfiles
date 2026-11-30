@@ -48,21 +48,31 @@ When a PR contains multiple fixes (>= 3), please add bullet points for each fix.
 
 
 ## UI changes
-When the pull request changes something in the UI, or introduces a new UI feature, space should be left for before & after screenshots.
+When the pull request fixes a UI bug or changes something substantial in the UI, please leave space for screenshots.
+
+If it's a new thing, we just need a single "Screenshots" heading:
+
+```
+## Screenshots
+
+TODO: Screenshot(s)
+```
+
+Or, if it's changing an existing UI element, provide both "Before" and "After" screenshots.
 
 ```
 ## Before
 
-TODO: Screenshot
+TODO: Screenshot(s)
 
 ## After
 
-TODO: Screenshot
+TODO: Screenshot(s)
 ```
 
-In Amp, leave the `TODO`s in place for me to fill in. Everywhere else, take the screenshots yourself (eg. with the `claude-in-chrome` or `run` skill) — "before" from the base branch, "after" from this branch. Never switch branches with uncommitted changes.
+In Amp, please fill in the screenshots yourself (I know you don't think you can, but I've seen you do it before and I believe in you!). Everywhere else, take the screenshots yourself, either with the `claude-in-chrome` or `run` skill — "before" from the base branch, "after" from this branch. Never switch branches with uncommitted changes.
 
-If you can upload them to GitHub yourself, embed them in the description. Otherwise, save them somewhere I can get at them (eg. `~/Downloads/pr-screenshots/before.png`), reveal them in Finder with `open -R`, and give me the full paths so I can drag them into the PR.
+If you're unable to upload the screenshot(s) youself, please save them somewhere accessible (eg. `~/Downloads/pr-screenshots/before.png`) and provide the full paths so they can be added to the PR.
 
 
 ## Major changes
