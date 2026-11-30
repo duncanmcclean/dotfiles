@@ -9,13 +9,13 @@ Inside Solo, always spin up a separate agent to do the work, even for a single i
 
 ## Where the issue lives
 
-| Given                                    | Read it with    | Branch name                   |
-|------------------------------------------|-----------------|-------------------------------|
-| A number or `github.com/.../issues` link | `gh issue view` | The issue number, eg. `1234`  |
-| A `linear.app/.../issue/...` link        | The Linear MCP  | Its identifier, eg. `eng-123` |
-| A `sentry.io/.../issues/...` link        | The Sentry MCP  | Its short ID, eg. `api-1a2`   |
+| Given                                    | Read it with    |
+|------------------------------------------|-----------------|
+| A number or `github.com/.../issues` link | `gh issue view` |
+| A `linear.app/.../issue/...` link        | The Linear MCP  |
+| A `sentry.io/.../issues/...` link        | The Sentry MCP  |
 
-Branch names are lowercase. When the MCP a link needs isn't connected, stop and tell me rather than guessing at the issue.
+When the MCP a link needs isn't connected, stop and tell me rather than guessing at the issue.
 
 ## Understand the issue
 
@@ -25,7 +25,7 @@ When you identify an issue as "user error" (or, for a Sentry error, expected beh
 
 ## Work on a branch
 
-Create a branch named after the issue (see above), based off the default branch, and do all of your work on it.
+Create a branch based off the default branch, and do all of your work on it. Name it after what the fix does (eg. `fix-asset-upload`), never after the issue: no issue numbers, Linear identifiers or Sentry IDs.
 
 **Important:** When the issue links a reproduction repository, feel free to clone it, install Composer dependencies and use that repo as this issue's sandbox. When `~/Code` exists, clone it down to there and name it `[repo]-[branch]`.
 
