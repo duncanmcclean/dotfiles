@@ -82,7 +82,7 @@ When it comes time to document the feature, it would be nice if it was as simple
 
 
 ## Security fixes
-When the pull request fixes a security issue, follow the "Keep the fix quiet" section of the `security-advisory` skill. Describe the change, not why it was needed.
+When the pull request fixes a security issue in a public repository, follow the "Keep the fix quiet" section of the `security-advisory` skill. Describe the change, not why it was needed.
 
 
 ## Referencing issues/PRs

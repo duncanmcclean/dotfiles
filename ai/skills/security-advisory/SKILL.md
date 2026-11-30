@@ -1,9 +1,11 @@
 ---
 name: security-advisory
-description: Draft, edit and publish GitHub security advisories in my common format, and keep the fix's branch, commits, PR and changelog entry vague until the advisory is out. Use when the user gives you a security report or advisory link to fix, or says "draft an advisory", "write up the advisory", "publish the advisory" or similar.
+description: Draft, edit and publish GitHub security advisories in my common format, and keep the fix's branch, commits, PR and changelog entry vague until the advisory is out. Use when the user gives you a security report or advisory link to fix, or says "draft an advisory", "write up the advisory", "publish the advisory" or similar. Only for public repositories — never for private ones.
 ---
 
 Please follow the rules below when dealing with a security issue: fixing it quietly, then writing it up in an advisory once the fix is out.
+
+This only applies to public repositories. Check with `gh repo view --json visibility --jq .visibility`. If the repository is private, disregard this skill entirely: fix the issue like any other bug, with normal branch names, commits and PR descriptions, and no advisory.
 
 Publishing is mine to decide. Never publish an advisory, or request a CVE, until I've read the draft and told you to publish it. Me approving the fix, merging the PR or releasing it doesn't count.
 
