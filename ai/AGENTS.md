@@ -10,6 +10,7 @@
 - Do what is right, not what is easy.
 - Code should read like prose.
 - Never run the whole test suite locally. Run the tests relevant to your change and rely on CI for the rest.
+- In Amp, when I ask for "subagents", what I really want are sub threads.
 
 
 ## Git
