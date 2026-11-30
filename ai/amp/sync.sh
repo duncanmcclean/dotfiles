@@ -13,7 +13,6 @@ accounts=(
 localSkills=(
     "sync-statamic-statamic"
     "synced"
-    "tower"
     "vscode"
 )
 
