@@ -79,7 +79,7 @@
 - Please remember to add any new environment variables to `.env.example`
 - When writing queries, always use `Model::query()`, rather than going straight into `Model::where()`
   - The only exception to this is using `Model::find()`
-- Always add environment variables to the _bottom_ of the `.env.example`
+- When adding environment variables, check whether the `.env` / `.env.example` already has variables for the same sort of thing (eg. other `STRIPE_*` or mail variables). If so, append to that group. Otherwise, add them to the _bottom_ of the file.
 
 
 ### Controllers
