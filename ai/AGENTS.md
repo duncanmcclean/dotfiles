@@ -29,6 +29,7 @@
   - I can use `git blame` to find the related commit/PR when a change was introduced, so no need to explain _why_ a change was made especially if the code makes sense by itself.
 - Public interfaces should feel natural and discoverable.
 - Avoid nested ternary operators - prefer match expressions, switch statements, or if/else chains for multiple conditions.
+- Refactor `if` statements into `match` expressions where it makes sense, like when several branches compare the same value and each one returns or assigns something.
 - Choose clarity over brevity - explicit code is often better than overly compact code.
 - Please respect the existing tab/spaces preferences.
 - I prefer `private` functions over `protected` functions.
