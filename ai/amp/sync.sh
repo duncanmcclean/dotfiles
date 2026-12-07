@@ -11,6 +11,7 @@ accounts=(
 )
 
 localSkills=(
+    ".trash"
     "sync-statamic-statamic"
     "synced"
     "vscode"
