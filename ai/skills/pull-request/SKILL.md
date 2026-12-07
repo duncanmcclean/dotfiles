@@ -136,6 +136,20 @@ DO NOT add the `---` unless the PR description contains headings.
 
 Do NOT include a credit string (`Generated with Claude Code` or similar) anywhere in the PR description.
 
+## Amp thread
+
+In Amp, the link to the Amp thread always goes on the very last line of the description, after any references, with a blank line before it:
+
+```
+This pull request fixes an issue where...
+
+Fixes #...
+
+Amp thread: https://ampcode.com/threads/T-...
+```
+
+Never put it anywhere else, like the top of the description or between paragraphs. When the PR description uses headings, it goes below the separator (`---`), which is needed even when there are no references.
+
 ## After completing the task
 
 In Amp, open the pull request straight away (see "Opening the pull request" below). Don't show me the description first and don't ask whether to open it — I'll ask when I want to review one. Once it's open, reply with the PR link and nothing else.
