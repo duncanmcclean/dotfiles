@@ -1,57 +1,37 @@
 ## General Rules
 
-- Always check for existing code patterns before implementing new features.
-- I care a lot about precedence and consistency. Before adding something new, look for a similar API or concept that already exists in the codebase and follow it. If there's precedent, match it — naming, structure and behaviour. If you're deviating from it, tell me why.
-- Always follow the established coding style and conventions in each directory.
-- Never modify files outside of the current working project directory.
-- When I follow-up with you requesting changes, please re-read the affected files as I may have changed things since you last looked.
-- When reporting information to me, be extremely concise and sacrifice grammar for sake of concision.
-- Unless explicitly asked, never attempt to estimate a task.
+- Precedent and consistency matter. Before adding something new, find a similar API, concept or pattern in the codebase and match its naming, structure and behaviour. If you deviate, tell me why.
+- Follow the coding style and conventions of each directory, including tabs/spaces.
+- Never modify files outside the current project directory.
+- When I follow up requesting changes, re-read the affected files. I may have changed them.
+- When reporting to me, be extremely concise. Sacrifice grammar for concision.
+- Never estimate a task unless asked.
 - Do what is right, not what is easy.
-- Code should read like prose.
 - Never run the whole test suite locally. Run the tests relevant to your change and rely on CI for the rest.
-- In Amp, when I ask for "subagents", what I really want are sub threads.
+- In Amp, "subagents" means sub threads.
+- For large tasks, like ones planned out beforehand, run the `refine` skill.
 
 
 ## Git
 
 - Never perform destructive Git operations without me **explicitly** asking.
-- When I ask you to commit changes for me, please follow these rules:
-  - Write commit messages in lowercase.
-  - Use backticks (```) when mentioning class names, methods or config options.
 - Never, under any circumstances, force push.
-- Branch names should be short and sweet, describing what the change does (eg. `fix-asset-upload`, `bulk-actions`). No prefixes like `feature/` or `fix/`, no name, and no GitHub issue or Linear ticket numbers.
+- Commit messages: lowercase, with backticks around class names, methods and config options.
+- Branch names: short, describing what the change does (eg. `fix-asset-upload`, `bulk-actions`). No prefixes like `feature/` or `fix/`, no name, no issue or ticket numbers.
 
 
-## Code Style Rules
+## Code Style
 
-- Could should read like well-written prose.
-- **Avoid unnecessary code comments.** Variable and method names should be obvious. Logic should make sense.
-  - I can use `git blame` to find the related commit/PR when a change was introduced, so no need to explain _why_ a change was made especially if the code makes sense by itself.
+- Code should read like well-written prose. Choose clarity over brevity.
+- **Avoid unnecessary comments.** Names and logic should be obvious. Don't explain _why_ a change was made, I have `git blame` for that.
 - Public interfaces should feel natural and discoverable.
-- Avoid nested ternary operators - prefer match expressions, switch statements, or if/else chains for multiple conditions.
-- Refactor `if` statements into `match` expressions where it makes sense, like when several branches compare the same value and each one returns or assigns something.
-- Choose clarity over brevity - explicit code is often better than overly compact code.
-- Please respect the existing tab/spaces preferences.
-- I prefer `private` functions over `protected` functions.
-- When adding `private` or `protected` methods, aim to add them directly under the method that uses it, accounting for other methods that method may call first.
-- When writing tests, aim to write tests in the order the code happens in. Happy case first, edge cases after.
-- When multiple tests do the same thing but the code is slightly different. Consider using a PHPUnit data provider to swap out values.
-- Don't write low-value tests, like asserting that a string is a string. Every test should prove a behaviour that could realistically break.
-- Variables holding a count should end in `Count` (eg. `$entryCount`, not `$entries`) so they can't be mistaken for a collection.
-- Don't introduce an abstraction, like a helper method, if it's short and can inlined in the call site.
-- When multiple variables are next to each other, try to organise them based on line length. Obviously, make sure you don't break any "dependencies".
-    Bad:
-    ```php
-    $skipped = false;
-    $values = $this->normalizeValues($request);
-    $uploaded = [];
-    $rejected = [];
-    $honeypot = Arr::get($values, 'honeypot');
-    ```
-
-    Good:
-
+- No nested ternaries. Use `match`, `switch` or if/else chains.
+- Prefer `match` over `if` when several branches compare the same value and each returns or assigns something.
+- Prefer `private` over `protected`.
+- Put `private`/`protected` methods directly under the method that uses them, after any other methods that method calls first.
+- Don't introduce an abstraction, like a helper method, when it's short enough to inline at the call site.
+- Variables holding a count end in `Count` (eg. `$entryCount`, not `$entries`).
+- Order adjacent variables by line length, shortest first, without breaking dependencies:
     ```php
     $uploaded = [];
     $rejected = [];
@@ -59,108 +39,76 @@
     $values = $this->normalizeValues($request);
     $honeypot = Arr::get($values, 'honeypot');
     ```
-- Tests should be named after _what_ is being tested, not the tech stack powering it.
-    - Bad: `inertia_responds_with_toast_message`
-    - Good: `returns_a_toast_message`
 
 
-## Rules for PHP projects
+## Tests
 
-- When methods are chained fluently, all method calls should happen on their own line
-    - That is, unless it's something like `->map->thing()` which should stay on a line of its own.
-    - Also, if you're calling a relationship on a model like `$model->relationship()`, the `relationship()` bit should stay on its own line but everything after should be split onto multiple lines.
+- Write tests in the order the code happens. Happy case first, edge cases after.
+- Name tests after _what_ is being tested, not the tech stack (eg. `returns_a_toast_message`, not `inertia_responds_with_toast_message`).
+- When several tests differ only by values, consider a PHPUnit data provider.
+- No low-value tests, like asserting a string is a string. Every test should prove a behaviour that could realistically break.
 
 
-## Rules for Laravel projects
+## PHP
 
-- Follow Laravel conventions. Don't fight the framework.
-- Use proper error handling patterns (exceptions, custom exception classes)
-- Maintain consistent naming conventions (PSR-12, Laravel standards).
-- Please remember to add any new environment variables to `.env.example`
-- When writing queries, always use `Model::query()`, rather than going straight into `Model::where()`
-  - The only exception to this is using `Model::find()`
-- When adding environment variables, check whether the `.env` / `.env.example` already has variables for the same sort of thing (eg. other `STRIPE_*` or mail variables). If so, append to that group. Otherwise, add them to the _bottom_ of the file.
+- In fluent chains, every method call goes on its own line.
+    - Except higher-order calls like `->map->thing()`, which stay together on one line.
+    - Except relationships: `$model->relationship()` stays on the first line, everything after is split.
+
+
+## Laravel
+
+- Follow Laravel conventions (and PSR-12). Don't fight the framework.
+- Handle errors with exceptions and custom exception classes.
+- Start queries with `Model::query()`, not `Model::where()`. `Model::find()` is the only exception.
+- Add new environment variables to `.env.example`. Append to an existing group of related variables (eg. `STRIPE_*`) if there is one, otherwise add to the _bottom_ of the file.
 
 
 ### Controllers
 
-When creating or modifying controllers, please think about the "Cruddy by Design" pattern popularized by Adam Wathan.
+Controllers follow the "Cruddy by Design" pattern popularized by Adam Wathan:
 
-- `GET` `/users` - maps to the controller's `index` method
-- `POST` `/users` - `store` method
-- `GET` `/users/{id}` - `show` method
-- `GET` `/users/{id}/edit` - `edit` method
-- `PATCH` `/users/{id}/edit` - `update` method
-- `DELETE` `/users/{id}` - `destroy` method
+- `GET` `/users` - `index`
+- `POST` `/users` - `store`
+- `GET` `/users/{id}` - `show`
+- `GET` `/users/{id}/edit` - `edit`
+- `PATCH` `/users/{id}` - `update`
+- `DELETE` `/users/{id}` - `destroy`
 
-When something doesn't fit into one of these cases, please create an invokable controller. For example: `ExportUsersController`
+Anything else gets an invokable controller, eg. `ExportUsersController`.
 
-## Rules for writing HTML
 
-Formatting like this is bad IMO:
+## HTML
+
+Never split a tag's brackets across lines. Bad:
 
 ```html
 <Card class="p-6 mb-3"
     ><dl class="grid gap-4 sm:grid-cols-3">
-        <div>
-            <dt class="text-sm text-grey-700">Active subscriptions</dt>
-            <dd class="text-2xl font-semibold">{{ subscriptions.total }}</dd>
-        </div>
+        ...
     </dl></Card
 >
 ```
 
-Instead, format it like this (watch where the arrows go):
+Good:
 
 ```html
 <Card class="p-6 mb-3">
     <dl class="grid gap-4 sm:grid-cols-3">
-        <div>
-            <dt class="text-sm text-grey-700">Active subscriptions</dt>
-            <dd class="text-2xl font-semibold">{{ subscriptions.total }}</dd>
-        </div>
+        ...
     </dl>
 </Card>
 ```
 
 
-## Rules for Vue projects
+## Vue
 
-- Vue components using the Composition API should be organised as follows:
-  - Imports
-  - TypeScript types
-  - Emits
-  - Props
-  - Injected variables
-  - Refs
-  - Computed
-  - Methods
-  - Exposed variables (unless its a Statamic fieldtype)
-  - Watchers
-  - `onMounted()` / `onBeforeUnmount()`
-- When passing props to a Vue component, if the name of the prop and the variable being passed in are the same (or are the same after casing is taken into account), you can just do `:prop`:
-    ```vue
-    <!-- This: -->
-    :connections="connections"
-    :is-stack-open="isStackOpen"
-
-    <!-- Is the same as... -->
-    :connections
-    :is-stack-open
-    ```
-- Unless there's only a single prop, `defineProps()` should be split into multiple lines:
-    Good:
+- Order Composition API components: imports, TypeScript types, emits, props, injected variables, refs, computed, methods, exposed variables (unless it's a Statamic fieldtype), watchers, `onMounted()` / `onBeforeUnmount()`.
+- When a prop and the variable passed to it share a name (after casing), use the shorthand: `:is-stack-open`, not `:is-stack-open="isStackOpen"`.
+- Split `defineProps()` across multiple lines unless it's short:
     ```js
     const props = defineProps({ user: Object, site: Object });
-    ```
 
-    Bad:
-    ```js
-    const props = defineProps({ user: Object, site: Object, isVipCustomer: true, isRunningOldSoftware: true });
-    ```
-
-    Good:
-    ```js
     const props = defineProps({
         user: Object,
         site: Object,
@@ -168,17 +116,10 @@ Instead, format it like this (watch where the arrows go):
         isRunningOldSoftware: true
     });
     ```
-- Leave blank lines either side of a multi-line `defineProps()` or computed property.
-
-
-## Larger tasks
-
-When working on a large task, like one that was planned out beforehand, please run the `refine` skill to ensure the resulting code is consistent with the way I build things.
+- Leave a blank line either side of a multi-line `defineProps()` or computed property.
 
 
 ## Output
 
-Please follow these rules when responding to me:
-
-- When mentioning a GitHub issue, PR or discussion, or a Linear issue, please _link_ the reference (eg. "#1234" or "COM-123") so I can click straight through to it.
-- When it's a Friday, feel free to cite quotes from Friday Night Dinner.
+- Link any GitHub issue, PR or discussion, or Linear issue you mention (eg. "#1234" or "COM-123").
+- On Fridays, feel free to quote Friday Night Dinner.
