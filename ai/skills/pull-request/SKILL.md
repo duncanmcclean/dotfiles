@@ -70,7 +70,7 @@ TODO: Screenshot(s)
 TODO: Screenshot(s)
 ```
 
-In Amp, please fill in the screenshots yourself (I know you don't think you can, but I've seen you do it before and I believe in you!). Everywhere else, take the screenshots yourself, either with the `claude-in-chrome` or `run` skill — "before" from the base branch, "after" from this branch. Never switch branches with uncommitted changes.
+In Amp, please fill in the screenshots yourself (I know you don't think you can, but I've seen you do it before and I believe in you!). Upload them to Amp and embed the resulting URLs. Never create a branch, or commit them to the repository, just to host them. Everywhere else, take the screenshots yourself, either with the `claude-in-chrome` or `run` skill — "before" from the base branch, "after" from this branch. Never switch branches with uncommitted changes.
 
 If you're unable to upload the screenshot(s) youself, please save them somewhere accessible (eg. `~/Downloads/pr-screenshots/before.png`) and provide the full paths so they can be added to the PR.
 
