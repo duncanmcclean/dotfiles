@@ -109,16 +109,16 @@ If you can't set either, tell me to say "pr merged" once I've merged it, and sto
 
 ## 9. Trigger the release workflow
 
-Merging the PR doesn't release anything. The `.github/workflows/release.yml` workflow is `workflow_dispatch` only, so trigger it against the default branch with the version as input:
+Merging the PR doesn't release anything. The release workflow is `.github/workflows/release.yaml` or `release.yml`, whichever exists. It's `workflow_dispatch` only, so trigger it against the default branch with the version as input:
 
 ```sh
-gh workflow run release.yml --ref <default-branch> -f version=<version>
+gh workflow run <workflow-file> --ref <default-branch> -f version=<version>
 ```
 
 The version has no `v` prefix, the workflow adds it. Before triggering, check a run isn't already in flight from a previous attempt:
 
 ```sh
-gh run list --workflow=release.yml --limit 3 --json displayTitle,status,conclusion,createdAt,url
+gh run list --workflow=<workflow-file> --limit 3 --json displayTitle,status,conclusion,createdAt,url
 ```
 
 If the newest run is queued or in progress and was created after the merge, don't trigger a second one. Watch that one instead.
@@ -129,7 +129,7 @@ The run takes a few seconds to appear after dispatching:
 
 ```sh
 sleep 10
-gh run list --workflow=release.yml --limit 1 --json databaseId,status,url -q '.[0]'
+gh run list --workflow=<workflow-file> --limit 1 --json databaseId,status,url -q '.[0]'
 ```
 
 Then watch it. Builds can take several minutes, so inside Solo, set a timer rather than a foreground command that might time out:
