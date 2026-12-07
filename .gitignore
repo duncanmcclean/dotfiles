@@ -5,3 +5,6 @@ ai/skills/synced/
 
 # Skills installer state
 ai/.skill-lock.json
+
+# Skills deleted from claude.ai
+ai/skills/.trash/
